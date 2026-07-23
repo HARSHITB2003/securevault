@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>SecureVault</title>
+</head>
+<body>
+  <header>
+    <h1>SecureVault</h1>
+    <span id="site-badge" class="badge"></span>
+  </header>
+
+  <!-- 1. First run: create the vault -->
+  <section id="view-create" class="view hidden">
+    <p class="lead">Create your vault. Your master password never leaves this device.</p>
+    <label for="create-pw">Master password</label>
+    <input type="password" id="create-pw" autocomplete="new-password" />
+    <label for="create-pw2">Confirm master password</label>
+    <input type="password" id="create-pw2" autocomplete="new-password" />
+    <button id="btn-create" class="primary">Create vault</button>
+    <p class="hint">Derived with PBKDF2-HMAC-SHA256, 310,000 iterations.</p>
+    <p id="create-msg" class="msg"></p>
+  </section>
+
+  <!-- 2. Unlock -->
+  <section id="view-unlock" class="view hidden">
+    <p class="lead">Vault locked.</p>
+    <label for="unlock-pw">Master password</label>
+    <input type="password" id="unlock-pw" autocomplete="current-password" />
+    <button id="btn-unlock" class="primary">Unlock</button>
+    <p id="unlock-msg" class="msg"></p>
+    <button id="btn-reset" class="link">Reset vault (deletes all entries)</button>
+  </section>
+
+  <!-- 3. Main -->
+  <section id="view-main" class="view hidden">
+    <nav class="tabs">
+      <button class="tab active" data-tab="vault">Vault</button>
+      <button class="tab" data-tab="generate">Generate</button>
+      <button class="tab" data-tab="origin">Origin test</button>
+    </nav>
+
+    <div id="tab-vault" class="tabpane">
+      <div id="entry-list"></div>
+      <details class="adder">
+        <summary>Add entry</summary>
+        <label for="add-origin">Site origin</label>
+        <input type="text" id="add-origin" placeholder="https://github.com" />
+        <label for="add-user">Username</label>
+        <input type="text" id="add-user" />
+        <label for="add-pass">Password</label>
+        <input type="text" id="add-pass" />
+        <button id="btn-fillgen" class="ghost">Use generated password</button>
+        <button id="btn-add" class="primary">Save entry</button>
+        <p id="add-msg" class="msg"></p>
+      </details>
+    </div>
+
+    <div id="tab-generate" class="tabpane hidden">
+      <label for="gen-len">Length: <span id="gen-len-val">20</span></label>
+      <input type="range" id="gen-len" min="8" max="64" value="20" />
+      <div class="checks">
+        <label><input type="checkbox" id="opt-upper" checked /> A-Z</label>
+        <label><input type="checkbox" id="opt-lower" checked /> a-z</label>
+        <label><input type="checkbox" id="opt-digits" checked /> 0-9</label>
+        <label><input type="checkbox" id="opt-symbols" checked /> sym</label>
+      </div>
+      <output id="gen-out" class="genout"></output>
+      <div class="meter"><div id="gen-meter"></div></div>
+      <p id="gen-strength" class="hint"></p>
+      <button id="btn-gen" class="primary">Generate</button>
+      <button id="btn-copy" class="ghost">Copy</button>
+      <button id="btn-breach" class="ghost">Check if breached</button>
+      <p id="gen-msg" class="msg"></p>
+    </div>
+
+    <div id="tab-origin" class="tabpane hidden">
+      <p class="lead">Test the origin-binding rule.</p>
+      <label for="ob-stored">Stored origin</label>
+      <input type="text" id="ob-stored" value="https://github.com" />
+      <label for="ob-page">Page origin</label>
+      <input type="text" id="ob-page" value="https://github.com.secure-login.co" />
+      <button id="btn-ob" class="primary">Test</button>
+      <div id="ob-result"></div>
+      <p class="hint">Try: http://github.com, https://xn--gthub-tdd.com, https://login.github.com</p>
+    </div>
+
+    <footer>
+      <button id="btn-lock" class="link">Lock vault</button>
+    </footer>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
